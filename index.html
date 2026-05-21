@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ADEETEE CHAT HUB</title>
+    <style>
+      /* Global Smooth Reset & Animated Aura Background */
+      * {
+        box-sizing: border-box;
+        transition: all 0.25s ease;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        color: #e2e8f0;
+        max-width: 550px;
+        margin: 0 auto;
+        padding: 40px 20px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        min-height: 100vh;
+        position: relative;
+        overflow-x: hidden;
+
+        /* THE MOVING AURA BACKGROUND */
+        background: #060609;
+        background-image: radial-gradient(
+            at 0% 0%,
+            rgba(3, 218, 198, 0.15) 0px,
+            transparent 50%
+          ),
+          radial-gradient(
+            at 100% 0%,
+            rgba(187, 134, 252, 0.15) 0px,
+            transparent 50%
+          ),
+          radial-gradient(
+            at 50% 100%,
+            rgba(1, 163, 148, 0.1) 0px,
+            transparent 50%
+          );
+        background-size: 200% 200%;
+        animation: auraShift 12s ease infinite;
+      }
+
+      /* Aura Animation Loop */
+      @keyframes auraShift {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      /* Premium Cyber Card Box with Glowing Neon Border */
+      .box {
+        background: rgba(13, 13, 18, 0.75);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        padding: 30px;
+        border-radius: 20px;
+
+        /* Multicolored glowing border frame */
+        border: 1px solid rgba(3, 218, 198, 0.2);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6),
+          0 0 30px rgba(3, 218, 198, 0.1),
+          inset 0 0 15px rgba(255, 255, 255, 0.02);
+        position: relative;
+        overflow: hidden;
+      }
+
+      /* Subtle glowing accent line at the top of the app */
+      .box::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, #03dac6, #bb86fc);
+      }
+
+      #loginArea,
+      #chatArea {
+        display: none;
+      }
+
+      /* Advanced Dark Chat Feed Container */
+      #chatBox {
+        height: 380px;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        padding: 15px;
+        margin-bottom: 20px;
+        background: rgba(7, 7, 10, 0.7);
+        border-radius: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        overflow-y: auto;
+        scroll-behavior: smooth;
+        box-shadow: inset 0 4px 20px rgba(0, 0, 0, 0.5);
+      }
+
+      /* Custom Tech Scrollbar */
+      #chatBox::-webkit-scrollbar {
+        width: 6px;
+      }
+      #chatBox::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      #chatBox::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+      }
+      #chatBox::-webkit-scrollbar-thumb:hover {
+        background: #03dac6;
+      }
+
+      /* Premium Dynamic Chat Layouts */
+      .msg-row {
+        display: flex;
+        align-items: flex-end;
+        gap: 10px;
+        width: 100%;
+        animation: fadeIn 0.3s ease-out forwards;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Micro-Avatar Circle */
+      .avatar {
+        width: 36px;
+        height: 36px;
+        color: #0b0b0f;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        font-size: 14px;
+        text-transform: uppercase;
+        flex-shrink: 0;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+      }
+
+      /* Sleek Floating Speech Bubble */
+      .bubble {
+        max-width: 75%;
+        padding: 12px 16px;
+        border-radius: 18px;
+        line-height: 1.45;
+        font-size: 14px;
+        word-break: break-word;
+        background: rgba(30, 30, 38, 0.8);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.04);
+      }
+
+      /* THE ULTIMATE GRADIENT SEND BUTTON */
+      .btn {
+        background: linear-gradient(135deg, #03dac6, #01a394);
+        color: #000000;
+        border: none;
+        padding: 12px 24px;
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: 700;
+        font-size: 14px;
+        letter-spacing: 0.5px;
+        box-shadow: 0 4px 15px rgba(3, 218, 198, 0.2);
+        width: 100%;
+        margin-top: 5px;
+      }
+      .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(3, 218, 198, 0.4);
+        filter: brightness(1.1);
+      }
+      .btn:active {
+        transform: translateY(0);
+      }
+
+      .send-btn {
+        width: auto;
+        margin-top: 0;
+      }
+
+      /* Clean Account Controller Top Header Row */
+      .account-controls {
+        display: flex;
+        margin-bottom: 20px;
+        font-size: 0.85em;
+        align-items: center;
+        justify-content: space-between;
+        background: rgba(255, 255, 255, 0.02);
+        padding: 10px 14px;
+        border-radius: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.04);
+      }
+
+      /* Ultra Sleek Header Controls Buttons */
+      .ctrl-btn-out {
+        background: transparent;
+        color: #a0aec0;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        padding: 6px 12px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: 600;
+      }
+      .ctrl-btn-out:hover {
+        background: rgba(255, 255, 255, 0.08);
+        color: #fff;
+        border-color: rgba(255, 255, 255, 0.3);
+      }
+
+      /* Premium Input Styling */
+      input[type="text"],
+      input[type="password"],
+      select {
+        background: rgba(15, 15, 20, 0.8);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        color: #ffffff;
+        padding: 12px 16px;
+        border-radius: 10px;
+        font-size: 14px;
+        width: 100%;
+        margin-bottom: 12px;
+      }
+      input[type="text"]:focus,
+      input[type="password"]:focus,
+      select:focus {
+        outline: none;
+        border-color: #03dac6;
+        background: #12121a;
+        box-shadow: 0 0 16px rgba(3, 218, 198, 0.2);
+      }
+
+      /* NEON GLOWING TEXT ANIMATION FOR THE MAIN TITLE */
+      .neon-text {
+        font-family: "Courier New", Courier, monospace;
+        letter-spacing: 2px;
+        color: #ffffff;
+        text-shadow: 0 0 10px rgba(255, 255, 255, 0.3),
+          0 0 20px rgba(3, 218, 198, 0.2);
+        animation: textPulse 4s ease-in-out infinite alternate;
+      }
+
+      @keyframes textPulse {
+        0% {
+          text-shadow: 0 0 8px rgba(255, 255, 255, 0.2),
+            0 0 15px rgba(3, 218, 198, 0.1);
+        }
+        100% {
+          text-shadow: 0 0 15px rgba(255, 255, 255, 0.5),
+            0 0 30px rgba(3, 218, 198, 0.4);
+        }
+      }
+
+      #msgInput {
+        flex-grow: 1;
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="box">
+      <h2
+        class="neon-text"
+        style="
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 12px;
+          margin-top: 0;
+          width: 100%;
+        "
+      >
+        <span
+          style="
+            position: relative;
+            width: 38px;
+            height: 38px;
+            background: linear-gradient(135deg, #03dac6, #bb86fc);
+            border-radius: 10px;
+            box-shadow: 0 0 12px rgba(3, 218, 198, 0.6);
+            flex-shrink: 0;
+            overflow: hidden;
+          "
+        >
+          <span
+            style="
+              position: absolute;
+              top: 50%;
+              left: 50%;
+              transform: translate(
+                -46%,
+                -39%
+              ); /* MANUALLY ALIGNS THE EMOBJI CORE CRITICAL POINT */
+              font-size: 30px;
+              line-height: 1;
+              display: block;
+              white-space: nowrap;
+            "
+            >🧿</span
+          >
+        </span>
+        ADEETEE <span style="color: #03dac6">CHAT</span>
+      </h2>
+      <p
+        id="status"
+        style="
+          color: #03dac6;
+          font-size: 0.85em;
+          height: 15px;
+          margin: 0 0 10px 0;
+        "
+      ></p>
+
+      <div id="loginArea">
+        <h3
+          style="
+            letter-spacing: 1px;
+            font-size: 14px;
+            color: #a0aec0;
+            margin-bottom: 15px;
+          "
+        >
+          LOG IN
+        </h3>
+        <input type="text" id="usernameInput" placeholder="Username..." />
+        <input
+          type="text"
+          id="pfpUrlInput"
+          placeholder="Profile Picture URL (optional)..."
+        />
+
+        <label
+          style="
+            font-size: 0.85em;
+            color: #a0aec0;
+            display: block;
+            margin-bottom: 5px;
+          "
+          >Select Chat Room:</label
+        >
+        <select id="roomSelect">
+          <option value="Main Frame">Main Chat [Public]</option>
+          <option value="Shadow Net">Room 1 [Private]</option>
+          <option value="The Vault">Room 2 [Private]</option>
+        </select>
+
+        <input
+          type="password"
+          id="roomPassword"
+          placeholder="Channel Access Password..."
+        />
+
+        <div
+          style="
+            display: flex;
+            gap: 15px;
+            margin: 10px 0 15px 0;
+            font-size: 0.9em;
+            justify-content: space-between;
+          "
+        >
+          <label style="display: flex; align-items: center; gap: 5px">
+            Avatar Color:
+            <input
+              type="color"
+              id="avatarColorPicker"
+              value="#bb86fc"
+              style="
+                width: 30px;
+                height: 30px;
+                padding: 0;
+                border: none;
+                background: none;
+                cursor: pointer;
+              "
+            />
+          </label>
+          <label style="display: flex; align-items: center; gap: 5px">
+            Text Color:
+            <input
+              type="color"
+              id="textColorPicker"
+              value="#ffffff"
+              style="
+                width: 30px;
+                height: 30px;
+                padding: 0;
+                border: none;
+                background: none;
+                cursor: pointer;
+              "
+            />
+          </label>
+        </div>
+
+        <button class="btn" onclick="login()">Establish Connection</button>
+      </div>
+
+      <div id="chatArea">
+        <div class="account-controls">
+          <div>
+            <span
+              id="currentRoomDisplay"
+              style="
+                color: #bb86fc;
+                font-weight: bold;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                display: block;
+                font-size: 11px;
+              "
+            ></span>
+            User:
+            <span
+              id="currentUser"
+              style="color: #03dac6; font-weight: bold"
+            ></span>
+          </div>
+          <div>
+            <button class="ctrl-btn-out" onclick="signOut()">Disconnect</button>
+          </div>
+        </div>
+
+        <div id="chatBox">Loading Core Feed...</div>
+
+        <div style="display: flex; gap: 10px">
+          <input
+            type="text"
+            id="msgInput"
+            placeholder="Type encrypted message..."
+            onkeypress="checkEnter(event)"
+          />
+          <button class="btn send-btn" onclick="sendMessage()">Send</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // ==================== CONFIGURATION ====================
+      const API_URL =
+        "https://script.google.com/macros/s/AKfycbyl2Tl_czr6MyO-KSTKn7FJ54klbB63RHjDRhEMFcIF5LuEqbM6YfceqWFhCrwWa2aQeg/exec";
+
+      const ROOM_PASSWORDS = {
+        "Main Frame": "123",
+        "Shadow Net": "opensesame",
+        "The Vault": "adeeteeisthepro",
+      };
+      // =======================================================
+
+      let myUsername = "";
+      let currentRoom = "";
+      let fetchInterval = null;
+      let lastMessageCount = -1;
+
+      window.onload = function () {
+        const savedUser = localStorage.getItem("chat_user");
+        const savedRoom = localStorage.getItem("chat_room");
+
+        autoFillLoginFields();
+
+        if (savedUser && savedRoom) {
+          myUsername = savedUser;
+          currentRoom = savedRoom;
+          showChatroom();
+        } else {
+          document.getElementById("loginArea").style.display = "block";
+        }
+      };
+
+      function login() {
+        const user = document
+          .getElementById("usernameInput")
+          .value.trim()
+          .replace(/[^a-zA-Z0-9]/g, "");
+        if (!user) return alert("Enter an authorized username!");
+
+        const chosenRoom = document.getElementById("roomSelect").value;
+        const enteredPassword = document.getElementById("roomPassword").value;
+
+        if (
+          ROOM_PASSWORDS[chosenRoom] &&
+          enteredPassword !== ROOM_PASSWORDS[chosenRoom]
+        ) {
+          return alert("ACCESS DENIED: Invalid Password Key For This Channel.");
+        }
+
+        const pfpUrl = document.getElementById("pfpUrlInput").value.trim();
+        const avatarColor = document.getElementById("avatarColorPicker").value;
+        const textColor = document.getElementById("textColorPicker").value;
+
+        myUsername = user;
+        currentRoom = chosenRoom;
+
+        localStorage.setItem("chat_user", user);
+        localStorage.setItem("chat_room", chosenRoom);
+        localStorage.setItem("chat_pfp_url", pfpUrl);
+        localStorage.setItem("chat_avatar_color", avatarColor);
+        localStorage.setItem("chat_text_color", textColor);
+
+        showChatroom();
+      }
+
+      function showChatroom() {
+        document.getElementById("loginArea").style.display = "none";
+        document.getElementById("chatArea").style.display = "block";
+        document.getElementById("currentUser").innerText = myUsername;
+        document.getElementById(
+          "currentRoomDisplay"
+        ).innerText = `📡 Channel: ${currentRoom}`;
+
+        lastMessageCount = -1;
+        fetchMessages();
+        fetchInterval = setInterval(fetchMessages, 3000);
+      }
+
+      function signOut() {
+        clearInterval(fetchInterval);
+
+        localStorage.removeItem("chat_room");
+        currentRoom = "";
+
+        document.getElementById("chatArea").style.display = "none";
+        document.getElementById("loginArea").style.display = "block";
+        document.getElementById("chatBox").innerHTML = "Loading Core Feed...";
+        lastMessageCount = -1;
+
+        autoFillLoginFields();
+      }
+
+      function autoFillLoginFields() {
+        const savedUser = localStorage.getItem("chat_user");
+        const savedPfp = localStorage.getItem("chat_pfp_url");
+        const savedAvatarColor = localStorage.getItem("chat_avatar_color");
+        const savedTextColor = localStorage.getItem("chat_text_color");
+
+        if (savedUser)
+          document.getElementById("usernameInput").value = savedUser;
+        if (savedPfp) document.getElementById("pfpUrlInput").value = savedPfp;
+        if (savedAvatarColor)
+          document.getElementById("avatarColorPicker").value = savedAvatarColor;
+        if (savedTextColor)
+          document.getElementById("textColorPicker").value = savedTextColor;
+      }
+
+      async function fetchMessages() {
+        try {
+          const res = await fetch(API_URL, {
+            method: "POST",
+            body: JSON.stringify({ action: "fetch" }),
+          });
+          const data = await res.json();
+          const chatBox = document.getElementById("chatBox");
+
+          if (data.messages && data.messages.length > 0) {
+            const roomMessages = data.messages.filter((msg) => {
+              return msg.message && msg.message.includes(`[${currentRoom}]`);
+            });
+
+            if (roomMessages.length === lastMessageCount) {
+              return;
+            }
+
+            lastMessageCount = roomMessages.length;
+            chatBox.innerHTML = "";
+
+            if (roomMessages.length === 0) {
+              chatBox.innerHTML =
+                "<p style='color:#666; text-align:center; font-size: 13px;'>Secure mainframe link ready. No active transmission.</p>";
+              return;
+            }
+
+            roomMessages.forEach((msg) => {
+              let cleanUser = msg.username;
+              let rawMessage = msg.message;
+
+              if (cleanUser && cleanUser.includes(",")) {
+                cleanUser = cleanUser.substring(0, cleanUser.indexOf(","));
+              }
+
+              if (rawMessage && rawMessage.includes(",")) {
+                let parts = rawMessage.split(",");
+                rawMessage = parts.slice(1).join(",");
+              }
+
+              let cleanMessage = rawMessage
+                .replace(`[${currentRoom}]`, "")
+                .trim();
+
+              let initial = cleanUser ? cleanUser.charAt(0) : "?";
+              let pfpColor = "#bb86fc";
+              let txtColor = "#ffffff";
+              let rowStyle = "";
+              let avatarContent = initial;
+
+              if (cleanUser === myUsername) {
+                pfpColor =
+                  localStorage.getItem("chat_avatar_color") || "#bb86fc";
+                txtColor = localStorage.getItem("chat_text_color") || "#ffffff";
+                rowStyle =
+                  "style='flex-direction: row-reverse; text-align: right;'";
+
+                let myPfp = localStorage.getItem("chat_pfp_url");
+                if (myPfp) {
+                  avatarContent = `<img src="${myPfp}" style="width:100%; height:100%; border-radius:50%; object-fit:cover;" onerror="this.style.display='none';" />`;
+                }
+              }
+
+              chatBox.innerHTML += `
+                <div class="msg-row" ${rowStyle}>
+                  <div class="avatar" style="background-color: ${pfpColor}; overflow: hidden;">${avatarContent}</div>
+                  <div class="bubble" style="color: ${txtColor};">
+                    <b style="color: ${pfpColor}; display: block; font-size: 12px; margin-bottom: 2px;">${cleanUser}</b>
+                    <span>${cleanMessage}</span>
+                  </div>
+                </div>
+              `;
+            });
+
+            chatBox.scrollTop = chatBox.scrollHeight;
+          } else {
+            chatBox.innerHTML =
+              "<p style='color:#666; text-align:center; font-size:13px;'>Secure mainframe link ready. No active transmission.</p>";
+            lastMessageCount = 0;
+          }
+        } catch (err) {
+          console.error("Sync error:", err);
+        }
+      }
+
+      async function sendMessage() {
+        const input = document.getElementById("msgInput");
+        const text = input.value.trim();
+        if (!text) return;
+
+        input.value = "";
+        document.getElementById("status").innerText =
+          "Transmitting encrypted payload...";
+
+        const structuredPayload = `[${currentRoom}] ${text}`;
+
+        try {
+          await fetch(API_URL, {
+            method: "POST",
+            body: JSON.stringify({
+              action: "send",
+              username: myUsername,
+              message: structuredPayload,
+            }),
+          });
+          document.getElementById("status").innerText = "";
+          lastMessageCount = -1;
+          fetchMessages();
+        } catch (err) {
+          document.getElementById("status").innerText =
+            "Connection drop error.";
+        }
+      }
+
+      function checkEnter(e) {
+        if (e.key === "Enter") sendMessage();
+      }
+    </script>
+  </body>
+</html>
